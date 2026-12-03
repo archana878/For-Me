@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Love Quest 💘</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5a3150;--soft:#8d6683;--pink:#ff5d9e;--pink2:#ff9ac1;--lav:#b79cff;--gold:#ffc861}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#ffd6e7,#e9dcff 50%,#d6f0ff);background-size:300% 300%;animation:bg 14s ease infinite;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+@keyframes bg{50%{background-position:100% 100%}}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.fl{position:absolute;bottom:-40px;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
+.walk{position:fixed;bottom:6px;left:-80px;font-size:2.4rem;z-index:1;pointer-events:none;animation:wk linear infinite}
+.walk span{display:inline-block;animation:hop .5s ease-in-out infinite}
+@keyframes wk{to{left:105vw}}
+@keyframes hop{50%{transform:translateY(-12px) rotate(6deg)}}
+.card{position:relative;z-index:3;width:min(94vw,480px);max-height:92vh;overflow:auto;background:rgba(255,255,255,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:2px solid rgba(255,255,255,.9);border-radius:30px;padding:20px 20px 24px;text-align:center;box-shadow:0 18px 50px rgba(255,93,158,.28);animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(18px)}}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.8);overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:width .6s}
+.stage{font-size:.85rem;color:var(--soft);letter-spacing:.08em}
+h1{font-family:'Caveat',cursive;font-size:2.4rem;margin:.1em 0;line-height:1.1}
+h2{font-size:1.3rem;margin:.2em 0 .4em;font-weight:600}
+p{margin:.4em 0;color:var(--soft);line-height:1.45}
+.hero{font-size:3.6rem;display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(-5deg)}}
+button,.opt{font:600 1.05rem 'Fredoka',system-ui,sans-serif;border:0;border-radius:999px;padding:.7em 1.5em;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--pink),var(--pink2));box-shadow:0 6px 0 #e0457f,0 10px 18px rgba(255,93,158,.35);transition:transform .12s,box-shadow .12s;touch-action:manipulation}
+button:active,.opt:active{transform:translateY(5px);box-shadow:0 1px 0 #e0457f}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+.arena{position:relative;height:230px;margin:12px 0;border-radius:22px;background:rgba(255,255,255,.55);overflow:hidden;touch-action:none}
+.h{position:absolute;font-size:2.8rem;padding:12px;line-height:1;cursor:pointer;user-select:none;-webkit-user-select:none;z-index:2;animation:dr var(--d) ease-in-out infinite alternate}
+@keyframes dr{from{transform:translate(0,0)}to{transform:translate(var(--x),var(--y)) rotate(20deg)}}
+.pop{animation:pp .35s forwards!important}
+@keyframes pp{to{transform:scale(2.4);opacity:0}}
+input[type=range]{width:100%;accent-color:var(--pink);height:34px}
+input[type=text]{width:100%;font:inherit;font-size:1.1rem;padding:.7em 1em;border-radius:999px;border:2px solid var(--pink2);text-align:center;background:#fff;color:var(--ink)}
+.opts{display:grid;gap:12px;margin:12px 0}
+.opt{text-align:left;background:linear-gradient(135deg,#fff,#fff0f6);color:var(--ink);box-shadow:0 5px 0 #f3c3d8}
+.opt b{font-size:1.5rem;margin-right:8px}
+.sk{animation:sk .35s}@keyframes sk{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.qa{position:relative;min-height:300px;align-content:start;justify-items:center}.qa .opt{width:auto}.opt.run{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.say{min-height:3em;font-weight:600;color:var(--pink);display:flex;align-items:center;justify-content:center}
+#drag{position:absolute;font-size:3rem;cursor:grab;touch-action:none;user-select:none;z-index:2}
+.runbtn{position:absolute;transition:left .3s cubic-bezier(.3,1.6,.5,1),top .3s cubic-bezier(.3,1.6,.5,1);background:linear-gradient(135deg,#a98bff,var(--lav));box-shadow:0 5px 0 #8266d6}
+.conf{position:fixed;top:-20px;font-size:1.5rem;z-index:9;pointer-events:none;animation:cf linear forwards}
+@keyframes cf{to{transform:translateY(112vh) rotate(540deg)}}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+<main class="card" id="c"></main>
+<script>
+/* ===== EDIT ME ===== */
+const CFG={endpoint:"", /* paste your Google Apps Script web-app URL here to collect answers */
+ to:"cutie",from:"Your Secret Admirer",
+ nick:"Hmm, a name for me…",
+ final:"You just unlocked the secret ending: you are my favorite person, my favorite smile and my favorite adventure. Now come here, I owe you a million cuddles! 🧸"};
+const walkers=["🐰","🐻","🐧","🐱","🦊","🐼"];
+/* ==================== */
+const $=s=>document.querySelector(s),c=$('#c'),fx=$('#fx');
+const R=(a,b)=>a+Math.random()*(b-a),P=a=>a[Math.floor(Math.random()*a.length)];
+let st=0;const N=13;
+const ANS={},SID=Math.random().toString(36).slice(2,10);
+const send=()=>{if(!CFG.endpoint)return;try{fetch(CFG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:SID,answers:ANS})})}catch(e){}};
+
+// moving background figures
+walkers.forEach((w,k)=>{const e=document.createElement('div');e.className='walk';e.innerHTML=`<span>${w}</span>`;e.style.animationDuration=(16+k*5)+'s';e.style.animationDelay=(-k*6)+'s';e.style.bottom=(4+(k%3)*18)+'px';e.style.fontSize=(2+(k%3)*.5)+'rem';fx.appendChild(e)});
+setInterval(()=>{const e=document.createElement('span');e.className='fl';e.textContent=P(['💗','💖','🌸','✨','💕','🎀']);e.style.cssText=`left:${R(0,96)}%;font-size:${R(1,2)}rem;animation-duration:${R(7,12)}s;opacity:.75`;fx.appendChild(e);setTimeout(()=>e.remove(),12500)},800);
+function confetti(n=45){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='conf';e.textContent=P(['🎉','💖','✨','🌸','🎀','⭐']);e.style.cssText=`left:${R(0,98)}%;animation-duration:${R(2.5,4.5)}s;animation-delay:${R(0,1)}s`;document.body.appendChild(e);setTimeout(()=>e.remove(),6000)}}
+
+function show(title,sub,body,after){
+  c.style.animation='none';c.offsetHeight;c.style.animation='';
+  c.innerHTML=`<div class="bar"><i style="width:${st/N*100}%"></i></div><div class="stage">${st?`Level ${st} of ${N}`:'Ready?'}</div><h1>${title}</h1><p>${sub}</p>${body}`;
+  after&&after();
+}
+const next=ms=>setTimeout(()=>{send();st++;stages[st]()},ms);
+
+/* ===== QUIZ QUESTIONS (edit freely) =====
+   ok:1 = the clickable answer. Every other answer floats away when touched. */
+const Q=[
+ {q:'What did I secretly think when I first saw you?',o:[{e:'😍',t:'Wow, who is this cutie?',ok:1,r:'Correct! My heart did a backflip 💫'},{e:'👻',t:'Is that a ghost?',r:'Rude! Absolutely not 👻'},{e:'🍕',t:'Do they have snacks?',r:'Okay, I thought that second 😅 but no!'}]},
+ {q:'Who is more pavam? 🥺',o:[{e:'😏',t:'You',ok:1,r:'Awww pavam you 🥺 Come here, free hug!'},{e:'🙋',t:'Me',r:'Nope! That button is too shy 🙈'}]},
+ {q:'Who is the cutest in this relationship? 💅',o:[{e:'😏',t:'You',ok:1,r:'Correct! Look at that cutie 😌'},{e:'🙋',t:'Me',r:'Wrong button, cutie! Try again 😆'}]},
+ {q:'Who is the boss of this relationship? 👑',o:[{e:'😏',t:'You',ok:1,r:'All hail the boss! 👑 (I secretly let you win)'},{e:'🙋',t:'Me',r:'The boss has disabled this button 🚫'}]},
+ {q:'Who eats more food? 🍕',o:[{e:'😏',t:'You',ok:1,r:'Honest! Ordering extra fries 🍟'},{e:'🙋',t:'Me',r:'Nice try, I’m a tiny eater 🥺'}]},
+ {q:'How many kisses do I owe you?',o:[{e:'1️⃣',t:'Just one',r:'Stingy! Try a bigger number 😤'},{e:'💯',t:'A million',ok:1,r:'Correct! I accept payment plans 😘'},{e:'♾️',t:'Infinity plus one',r:'Too nerdy! Pick the million 🤓'}]},
+ {q:'If I turned into a potato, would you still love me? 🥔',o:[{e:'🍟',t:'Yes, even as a potato',ok:1,r:'Aww! Fries or mashed, I’m yours 🥔💕'},{e:'🙅',t:'No',r:'Wrong! Potatoes have feelings too 😭'}]},
+ {q:'What is my favorite thing in the whole world?',o:[{e:'🍕',t:'Pizza',r:'Close, but you’re first. Pizza is second 🍕'},{e:'📱',t:'My phone',r:'Never! Okay, maybe a little 📱😳'},{e:'💖',t:'You',ok:1,r:'Correct! Obviously. Always you 💖'}]}
+];
+const quiz=c=>()=>show(c.q,'Quick quiz! Catch the right answer 🧠',`<div class="opts qa" id="qa">${c.o.map((o,i)=>`<button class="opt" data-i="${i}"><b>${o.e}</b>${o.t}</button>`).join('')}</div><div class="say" id="s"></div>`,()=>{
+  const qa=$('#qa'),bs=[...qa.querySelectorAll('.opt')];
+  bs.forEach(b=>{const o=c.o[b.dataset.i];
+   if(o.ok){b.onclick=()=>{bs.forEach(x=>x.disabled=true);ANS[c.q]=o.t;$('#s').textContent=o.r;confetti(18);next(2000)};return}
+   b.classList.add('run');b.onclick=e=>e.preventDefault();
+   const flee=e=>{e.preventDefault();ANS['Wrong-button touches']=(ANS['Wrong-button touches']||0)+1;$('#s').textContent=o.r;
+    const K=qa.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight,bl=b.offsetLeft,bt=b.offsetTop;
+    const others=bs.filter(x=>x!==b).map(x=>x.getBoundingClientRect());
+    let dx=0,dy=0,ok=false;
+    for(let i=0;i<40&&!ok;i++){dx=R(-bl,K.width-w-bl);dy=R(-bt,K.height-h-bt);const L=K.left+bl+dx,T=K.top+bt+dy;ok=others.every(r=>L+w+10<r.left||L-10>r.right||T+h+10<r.top||T-10>r.bottom)}
+    if(ok)b.style.transform=`translate(${dx}px,${dy}px)`};
+   ['mouseenter','pointerdown','touchstart','focus'].forEach(v=>b.addEventListener(v,flee,{passive:false}))})});
+
+const stages=[
+ ()=>show(`Hello, ${CFG.to}! 💘`,'Welcome to <b>Love Quest</b>: 13 tiny levels, 1 big surprise. No cheating. I’m watching 👀',`<div class="hero">🐰💞🐻</div><p><button id="go">Start the quest 🚀</button></p>`,()=>$('#go').onclick=()=>{st=1;stages[1]()}),
+
+ // 2 slider
+ ()=>show('How much do you love me?','Be honest. The slider is watching 🥸',`<div class="hero" id="em">🙂</div><input type="range" id="sl" min="0" max="100" value="20" aria-label="love meter"><div class="say" id="s">Slide it…</div><button id="ok">Lock it in 🔒</button>`,()=>{
+  const sl=$('#sl'),em=$('#em'),s=$('#s');let tries=0;
+  const upd=()=>{const v=+sl.value;em.style.fontSize=(2.4+v/25)+'rem';em.textContent=v<30?'🙂':v<60?'😊':v<90?'🥰':'😍';s.textContent=v<30?'Only that much?! Rude. 😤':v<60?'Getting warmer… 🔥':v<90?'Okay okay, I’m blushing 🥺':'MAXIMUM LOVE! The slider is crying 😭💥'};
+  sl.oninput=upd;upd();
+  $('#ok').onclick=()=>{if(+sl.value<90&&tries<2){tries++;s.textContent=P(['Nope. That’s not enough. Try again 😠','I felt that was a lie. Higher! 🧐']);return}ANS['Love meter']=sl.value+'%';ANS['Slider retries']=tries;confetti(20);next(900)}}),
+
+ 
+ // 3 cuddle style
+ quiz(Q[0]),quiz(Q[1]),
+ ()=>show('Pick your hug type','Choose wisely. All of them are accepted 🤗',`<div class="opts"><button class="opt" data-r="Back hug! Sneaky arms around the waist, chin on shoulder 🫂"><b>🫂</b>Back hug</button><button class="opt" data-r="Cuddle mode! Blanket, snacks and a movie we never finish 🧸"><b>🧸</b>Cuddle</button><button class="opt" data-r="Tight bear hug! Please don’t breathe 🐻"><b>🐻</b>Tight bear hug</button><button class="opt" data-r="Forehead kiss hug! Melting immediately 😚"><b>😚</b>Forehead kiss hug</button></div><div class="say" id="s"></div>`,()=>{
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('.opt').forEach(x=>x.disabled=true);ANS['Hug type']=b.textContent.trim();$('#s').textContent=b.dataset.r;confetti(15);next(2200)})}),
+
+ 
+ quiz(Q[2]),quiz(Q[3]),
+ // 4 drag
+ ()=>show('Bring us together!','Drag the bunny to the bear 🐰➡️🐻',`<div class="arena" id="ar"><div id="drag" style="left:8%;top:60%">🐰</div><div id="bear" style="position:absolute;right:8%;top:25%;font-size:3.4rem">🐻</div></div><div class="say" id="s"></div>`,()=>{
+  const ar=$('#ar'),d=$('#drag'),b=$('#bear');let on=false,done=false;
+  d.onpointerdown=e=>{on=true;d.setPointerCapture(e.pointerId)};d.onpointerup=()=>on=false;
+  d.onpointermove=e=>{if(!on||done)return;const r=ar.getBoundingClientRect();
+   d.style.left=Math.max(0,Math.min(r.width-48,e.clientX-r.left-24))+'px';d.style.top=Math.max(0,Math.min(r.height-56,e.clientY-r.top-28))+'px';
+   const a=d.getBoundingClientRect(),z=b.getBoundingClientRect();
+   if(Math.hypot(a.left-z.left,a.top-z.top)<60){done=true;d.style.left=(z.left-r.left-34)+'px';d.style.top=(z.top-r.top+6)+'px';$('#s').textContent='AWWW 💞 they’re hugging! The ship has sailed ⛵';confetti(30);next(2400)}}}),
+
+ 
+ quiz(Q[4]),quiz(Q[5]),
+ // 5 nickname
+ ()=>show('Name me!','Give me a cute nickname. Be creative 😏',`<input type="text" id="in" maxlength="20" placeholder="e.g. Snuggle Muffin" aria-label="nickname"><div class="say" id="s"></div><button id="ok">Submit 💌</button>`,()=>{
+  const go=()=>{const v=$('#in').value.trim(),s=$('#s');if(!v){s.textContent='Empty?! I have feelings, you know 🥲';return}ANS.Nickname=v;s.textContent='“'+v+'”? I’m keeping that forever 😳💖';$('#ok').disabled=true;confetti(15);next(2400)};
+  $('#ok').onclick=go;$('#in').onkeydown=e=>{if(e.key==='Enter')go()}}),
+
+ 
+ quiz(Q[6]),quiz(Q[7]),
+ // 6 final question
+ ()=>show('The final question…','Take a deep breath 🥹',`<h2>Will you be my favorite person forever? 💍</h2><div class="arena" id="ar" style="height:180px"><button id="yes" style="position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:2">YES 💖</button><button id="no" class="runbtn">NO 🙈</button></div><div class="say" id="s"></div>`,()=>{
+  const ar=$('#ar'),no=$('#no'),yes=$('#yes');let sc=1;
+  const place=()=>{const A=ar.getBoundingClientRect(),Y=yes.getBoundingClientRect(),w=no.offsetWidth,h=no.offsetHeight;let x,y,ok=false;
+   for(let i=0;i<40&&!ok;i++){x=R(0,A.width-w);y=R(0,A.height-h);const L=A.left+x,T=A.top+y;ok=L+w+14<Y.left||L-14>Y.right||T+h+14<Y.top||T-14>Y.bottom}
+   if(!ok){x=0;y=A.height-h}no.style.left=x+'px';no.style.top=y+'px'};
+  no.style.left='calc(50% - 40px)';no.style.top='120px';
+  const flee=e=>{e.preventDefault();sc=Math.min(1.5,sc+.07);yes.style.transform=`translateX(-50%) scale(${sc})`;$('#s').textContent=P(['Hehe, too slow! 🙈','Nope, try again! 🐰','The NO button has left the chat 🏃','Only YES works here 😌']);place()};
+  ['mouseenter','pointerdown','touchstart','focus'].forEach(v=>no.addEventListener(v,flee,{passive:false}));no.onclick=e=>e.preventDefault();
+  yes.onclick=end})
+];
+function end(){ANS['Final answer']='YES';send();confetti(70);c.style.animation='none';c.offsetHeight;c.style.animation='';
+ c.innerHTML=`<div class="bar"><i style="width:100%"></i></div><div class="hero" style="font-size:4.5rem">💖</div><h1>YAYYYY! 🎉</h1><p>${CFG.final}</p><p><button id="hug">Send me a hug 🤗</button></p><div class="say" id="s"></div><p><button id="re" style="background:linear-gradient(135deg,#b79cff,#d3c2ff);box-shadow:0 6px 0 #8266d6">Play again 🔁</button></p><p style="font-size:.9rem">With love, ${CFG.from} 💌</p>`;
+ $('#hug').onclick=()=>{$('#s').textContent='🤗💗 Virtual hug delivered successfully!';confetti(25)};$('#re').onclick=()=>{st=0;stages[0]()}}
+stages[0]();
+</script>
+</body>
+</html>
