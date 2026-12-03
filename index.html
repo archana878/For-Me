@@ -85,10 +85,10 @@ const next=ms=>setTimeout(()=>{send();st++;stages[st]()},ms);
    ok:1 = the clickable answer. Every other answer floats away when touched. */
 const Q=[
  {q:'What did I secretly think when I first saw you?',o:[{e:'😍',t:'Wow, who is this cutie?',ok:1,r:'Correct! My heart did a backflip 💫'},{e:'👻',t:'Is that a ghost?',r:'Rude! Absolutely not 👻'},{e:'🍕',t:'Do they have snacks?',r:'Okay, I thought that second 😅 but no!'}]},
- {q:'Who is more pavam? 🥺',o:[{e:'😏',t:'You',ok:1,r:'Awww pavam you 🥺 Come here, free hug!'},{e:'🙋',t:'Me',r:'Nope! That button is too shy 🙈'}]},
- {q:'Who is the cutest in this relationship? 💅',o:[{e:'😏',t:'You',ok:1,r:'Correct! Look at that cutie 😌'},{e:'🙋',t:'Me',r:'Wrong button, cutie! Try again 😆'}]},
- {q:'Who is the boss of this relationship? 👑',o:[{e:'😏',t:'You',ok:1,r:'All hail the boss! 👑 (I secretly let you win)'},{e:'🙋',t:'Me',r:'The boss has disabled this button 🚫'}]},
- {q:'Who eats more food? 🍕',o:[{e:'😏',t:'You',ok:1,r:'Honest! Ordering extra fries 🍟'},{e:'🙋',t:'Me',r:'Nice try, I’m a tiny eater 🥺'}]},
+ {q:'Who is more pavam? 🥺',o:[{e:'🥰',t:'You',ok:1,r:'Awww pavam you 🥺 Come here, free hug!'},{e:'🙋',t:'Me',r:'Nope! That button is too shy 🙈'}]},
+ {q:'Who is the cutest in this relationship? 💅',o:[{e:'🥰',t:'You',ok:1,r:'Correct! Look at that cutie 😌'},{e:'🙋',t:'Me',r:'Wrong button, cutie! Try again 😆'}]},
+ {q:'Who is the boss of this relationship? 👑',o:[{e:'🥰',t:'You',ok:1,r:'All hail the boss! 👑 (I secretly let you win)'},{e:'🙋',t:'Me',r:'The boss has disabled this button 🚫'}]},
+ {q:'Who eats more food? 🍕',o:[{e:'🥰',t:'You',r:'Nice try, I’m a tiny eater 🥺'},{e:'🙋',t:'Me',ok:1,r:'Honest! Ordering extra fries 🍟'}]},
  {q:'How many kisses do I owe you?',o:[{e:'1️⃣',t:'Just one',r:'Stingy! Try a bigger number 😤'},{e:'💯',t:'A million',ok:1,r:'Correct! I accept payment plans 😘'},{e:'♾️',t:'Infinity plus one',r:'Too nerdy! Pick the million 🤓'}]},
  {q:'If I turned into a potato, would you still love me? 🥔',o:[{e:'🍟',t:'Yes, even as a potato',ok:1,r:'Aww! Fries or mashed, I’m yours 🥔💕'},{e:'🙅',t:'No',r:'Wrong! Potatoes have feelings too 😭'}]},
  {q:'What is my favorite thing in the whole world?',o:[{e:'🍕',t:'Pizza',r:'Close, but you’re first. Pizza is second 🍕'},{e:'📱',t:'My phone',r:'Never! Okay, maybe a little 📱😳'},{e:'💖',t:'You',ok:1,r:'Correct! Obviously. Always you 💖'}]}
